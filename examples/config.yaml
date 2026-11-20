@@ -1,0 +1,25 @@
+# scdissect run examples/config.yaml
+out: ../results                     # relative paths are resolved against this file's folder
+datasets:
+  - name: pancreas
+    h5ad: ../data/pancreas.h5ad     # raw counts; encoded once into <out>/pancreas/data
+    label: cell_type
+    split_by: study                 # cross-source test set: all cells of the listed studies
+    test_groups: [Lawlor]
+    covariates: [study]
+    # gene_symbols: gene_name       # .var column with symbols (default: var_names)
+    # gene_ids: ensembl             # .var column with Ensembl ids
+    # data: ../data/pancreas        # alternatively, a directory built with Dataset.build / scdissect build-data
+models: [geneformer, scgpt, scfoundation]
+seeds: [42, 43, 44]
+splits: [test]                      # add test_iid if the dataset has a within-source test set
+analyses: [measure, divergence, exchange, hybrid, ablate, groups, revert, trace, redirect, compare]
+options:
+  layers: true                      # single-layer and single-head removal (3.3); false = all-layer only, much faster
+  hybrid_groups: [comp, split, depth]
+  cells: null                       # an integer runs every analysis on a random subset of cells (quick look)
+# protocol: {lr: 1.0e-5, epochs: 8} # fine-tuning protocol overrides (default: the paper's)
+# weights: {geneformer: /path/to/Geneformer-V2-316M}
+# plugins: [my_adapter.py]          # files or modules that register extra models
+compute:
+  gpus: [0, 1]                      # one worker per GPU

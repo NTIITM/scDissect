@@ -1,0 +1,9 @@
+{
+  "repository": "https://github.com/bowang-lab/scGPT",
+  "commit": "05a7c94270277ea08fa48b4f815513a191a32ce9",
+  "files": {
+    "model.py": "5c31e5c52f3be338c40a495bf11d38c52429b7e5bf239e9fa35c6417b1d647e8",
+    "dsbn.py": "666e443b530b8f4c7a26759c18b2c3125d96bb8ae55b7d91f26599ae7f84fb9b",
+    "grad_reverse.py": "506b0adb351b1dc50f5778434b6c4a553cd18d23a6100add62fdbf2791764ad6"
+  }
+}

@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scdissect"
+version = "0.1.0"
+description = "Dissecting multi-head attention in fine-tuned single-cell foundation models"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "pandas>=1.5", "scikit-learn>=1.2", "torch>=2.1", "anndata>=0.9", "pyyaml>=6", "matplotlib>=3.6"]
+
+[project.optional-dependencies]
+geneformer = ["transformers>=4.40", "safetensors>=0.4"]
+scgpt = ["tqdm"]
+scfoundation = ["einops>=0.6", "local-attention>=1.8"]
+all = ["transformers>=4.40", "safetensors>=0.4", "tqdm", "einops>=0.6", "local-attention>=1.8", "huggingface_hub>=0.20"]
+test = ["pytest>=7"]
+
+[project.scripts]
+scdissect = "scdissect.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["scdissect*"]
+
+[tool.setuptools.package-data]
+"scdissect" = ["assets/*", "third_party/scgpt/LICENSE", "third_party/scgpt/SOURCE.json", "third_party/scfoundation/LICENSE",
+               "third_party/scfoundation/SOURCE.json", "third_party/scfoundation/*.tsv", "third_party/scfoundation/README.md"]
