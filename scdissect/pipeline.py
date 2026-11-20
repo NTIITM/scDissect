@@ -35,6 +35,8 @@ from ._utils import read_json, write_json
 from .results import Results
 
 ANALYSES = ('measure', 'divergence', 'exchange', 'hybrid', 'ablate', 'groups', 'revert', 'trace', 'redirect', 'compare')
+PRIORITY = ('prepare', 'train', 'reference', 'inputs', 'attention', 'trace', 'redirect', 'compare', 'convergence', 'exchange',
+            'groups', 'revert', 'divergence', 'hybrid')     # workers take the core analyses of every dataset first
 GPU_KINDS = {'train', 'reference', 'convergence', 'divergence', 'exchange', 'hybrid', 'attention', 'groups', 'revert', 'trace', 'redirect'}
 
 
@@ -287,6 +289,8 @@ def worker(cfg_path, gpu=None, poll=30):
     root = Path(cfg['out'])
     J = jobs(cfg)
     by_id = {j['id']: j for j in J}
+    order = {k: i for i, k in enumerate(PRIORITY)}
+    J = sorted(J, key=lambda j: order.get(j['kind'], len(order)))     # stable: datasets keep their order within a kind
     while True:
         progressed, waiting = False, False
         for j in J:
