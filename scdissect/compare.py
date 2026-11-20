@@ -136,9 +136,14 @@ def representations(refs, models, states=('pretrained',)+SEED_STATES, n=3000):
     out = []
     for st in states:
         tr = refs[models[0]][st]['train_rows']
-        assert all(np.array_equal(refs[a][st]['train_rows'], tr) for a in models)
         sub = np.random.default_rng(0).choice(len(tr), min(n, len(tr)), replace=False)
-        R = {a: refs[a][st]['train_reps'][sub].astype(np.float64) for a in models}
+        R = {}
+        for a in models:                            # align every model to the first model's cell order by row id
+            rows_a = refs[a][st]['train_rows']
+            assert np.array_equal(np.sort(rows_a), np.sort(tr)), 'models were fitted on different training cells'
+            pos = np.argsort(rows_a)
+            idx = pos[np.searchsorted(rows_a[pos], tr[sub])]
+            R[a] = refs[a][st]['train_reps'][idx].astype(np.float64)
         for a, b in itertools.combinations(models, 2):
             out.append(dict(state=st, pair=f'{a}-{b}', cka=cka(R[a], R[b])))
     return pd.DataFrame(out)
