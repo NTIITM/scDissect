@@ -15,8 +15,9 @@ to 3.6 of the accompanying paper:
 | 3.5 | Can redirecting attention alone recover misclassified cells? | `sd.redirect` |
 | 3.6 | Do different models agree on predictions, errors and attended genes? | `sd.compare` |
 
-Geneformer, scGPT and scFoundation are built in. Any transformer model can be added by writing one adapter class
-(see [Adding a model](docs/adding_a_model.md)).
+Geneformer, scGPT, scFoundation and tGPT are built in. They cover encoder and decoder (causal) architectures,
+post- and pre-normalisation, and BERT, PyTorch and GPT-2 implementations of attention. Any transformer model can be
+added by writing one adapter class (see [Adding a model](docs/adding_a_model.md)).
 
 ## Installation
 
@@ -24,6 +25,7 @@ Geneformer, scGPT and scFoundation are built in. Any transformer model can be ad
 pip install "scdissect[all]"            # or from a clone: pip install -e ".[all]"
 scdissect download geneformer           # Hugging Face; set HF_ENDPOINT to use a mirror
 scdissect download scfoundation
+scdissect download tgpt
 scdissect download scgpt --source /path/to/scGPT_human    # the official whole-human checkpoint (Google Drive)
 ```
 
@@ -66,6 +68,9 @@ received = ctl.rec[17]['received']             # (cells, heads, positions)
 with sd.hooks.zero_heads(ft, [(17, 3)]):       # remove head 3 of layer 18
     logits, rep = ft.forward(ids, pad, vals)
 ```
+
+To add a model to a dataset that is already encoded, keep the gene panel and run `ds.add_model('tgpt')`. Use
+`sd.Dataset.mirror(src, dst)` first when the source directory should stay untouched.
 
 ## Quick start: one command
 

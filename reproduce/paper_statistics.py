@@ -47,8 +47,9 @@ def gather(out, name, sub='summary'):
     for d in ORIGINAL+EXT:
         for sp in splits_of(d):
             p = Path(out)/d/sp/sub/name
-            if p.exists():
+            if p.exists() and p.stat().st_size > 1:
                 t = pd.read_csv(p)
+                t = t.drop(columns=[c for c in ('dataset', 'split', 'kind') if c in t])
                 t.insert(0, 'split', sp)
                 t.insert(0, 'dataset', d)
                 t.insert(2, 'kind', kind_of(d, sp))
