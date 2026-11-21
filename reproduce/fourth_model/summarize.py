@@ -2,7 +2,10 @@
 within-source test sets), from the result root prepared by prepare.py and filled by `scdissect run tgpt.yaml` and
 `scdissect run compare4.yaml`.
 
-usage: python reproduce/fourth_model/summarize.py RESULTS [--min-errors 20]    -> RESULTS/fourth_model.md, .csv"""
+usage: python reproduce/fourth_model/summarize.py RESULTS [--min-errors 20]    -> RESULTS/fourth_model.md, .csv
+       python reproduce/fourth_model/summarize.py RESULTS --models geneformer scgpt scfoundation tgpt nicheformer uce
+              --partners geneformer scgpt scfoundation --name more_models
+              (3.6 pairwise statistics only against the partner models, so the paper's models keep their values)"""
 import argparse
 import sys
 from pathlib import Path
@@ -35,7 +38,18 @@ def main():
     ap.add_argument('results')
     ap.add_argument('--min-errors', type=int, default=20)
     ap.add_argument('--skip-summaries', action='store_true')
+    ap.add_argument('--models', nargs='+', default=list(MODELS))
+    ap.add_argument('--partners', nargs='+', default=None, help='3.6: compare each model only with these (default: all)')
+    ap.add_argument('--name', default='fourth_model')
     a = ap.parse_args()
+    partners = a.partners or a.models
+
+    def pair_with(pairs, m):
+        """pairs 'a-b' that contain model m and one partner model other than m"""
+        def ok(p):
+            x, y = p.split('-')[:2]
+            return (x == m and y in partners and y != m) or (y == m and x in partners and x != m)
+        return pairs.apply(ok)
     root = Path(a.results)
     tabs = {k: [] for k in ('measure', 'exchange', 'ablate', 'errors', 'redirect', 'agreement', 'pairwise', 'patterns', 'fate')}
     for d, sp in settings():
@@ -54,7 +68,7 @@ def main():
                 tabs[k].append(t)
     T = {k: pd.concat(v, ignore_index=True) if v else pd.DataFrame() for k, v in tabs.items()}
     rows = []
-    for m in MODELS:
+    for m in a.models:
         r = dict(model=m)
         ms = T['measure']
         if len(ms):
@@ -104,22 +118,21 @@ def main():
             r['3.5 specific correction median pre -> ft'] = f'{j.pre.median():.2f} -> {j.ft.median():.2f}' if len(j) else ''
         pw = T['pairwise']
         if len(pw):
-            g = pw[pw.pair.str.contains(m)]
+            g = pw[pair_with(pw.pair, m)]
             r['3.6 agreement with other models rises'] = frac(g.ft > g.pre)
             r['3.6 agreement median pre -> ft'] = f'{g.pre.median():.2f} -> {g.ft.median():.2f}' if len(g) else ''
         pt = T['patterns']
         if len(pt):
-            g = pt[pt.pair.str.contains(m) & pt.state.isin(['seed42', 'seed43', 'seed44'])]
-            between = g[g.pair.apply(lambda p: p.split('-')[0] != p.split('-')[1])]
+            between = pt[pair_with(pt.pair, m) & pt.state.isin(['seed42', 'seed43', 'seed44'])]
             within = pt[(pt.pair == f'{m}-{m}') & pt.state.str.match(r'seed\d+\|seed')]
             r['3.6 attention correlation with other models (median)'] = f'{between.att_specific.median():.2f}' if len(between) else ''
             r['3.6 attention correlation between own seeds (median)'] = f'{within.att_specific.median():.2f}' if len(within) else ''
         rows.append(r)
     out = pd.DataFrame(rows).set_index('model').T
-    out.to_csv(root/'fourth_model.csv')
+    out.to_csv(root/f'{a.name}.csv')
     md = ['| quantity | '+' | '.join(out.columns)+' |', '|---'*(len(out.columns)+1)+'|']
     md += ['| '+str(i)+' | '+' | '.join('' if pd.isna(v) else str(v) for v in r)+' |' for i, r in out.iterrows()]
-    (root/'fourth_model.md').write_text('# Key findings per model (31 settings)\n\n'+'\n'.join(md)+'\n')
+    (root/f'{a.name}.md').write_text('# Key findings per model (31 settings)\n\n'+'\n'.join(md)+'\n')
     print(out.to_string())
 
 

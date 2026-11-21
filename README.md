@@ -15,8 +15,9 @@ to 3.6 of the accompanying paper:
 | 3.5 | Can redirecting attention alone recover misclassified cells? | `sd.redirect` |
 | 3.6 | Do different models agree on predictions, errors and attended genes? | `sd.compare` |
 
-Geneformer, scGPT, scFoundation and tGPT are built in. They cover encoder and decoder (causal) architectures,
-post- and pre-normalisation, and BERT, PyTorch and GPT-2 implementations of attention. Any transformer model can be
+Geneformer, scGPT, scFoundation, tGPT, Nicheformer and UCE are built in. They cover encoder and decoder (causal)
+architectures, post- and pre-normalisation, BERT, PyTorch and GPT-2 implementations of attention, and three kinds of gene
+input: rank-ordered tokens, tokens with expression values, and expression-weighted samples of protein-embedding tokens. Any transformer model can be
 added by writing one adapter class (see [Adding a model](docs/adding_a_model.md)).
 
 ## Installation
@@ -26,6 +27,8 @@ pip install "scdissect[all]"            # or from a clone: pip install -e ".[all
 scdissect download geneformer           # Hugging Face; set HF_ENDPOINT to use a mirror
 scdissect download scfoundation
 scdissect download tgpt
+scdissect download nicheformer
+scdissect download uce                  # the 4-layer UCE (uce-100m)
 scdissect download scgpt --source /path/to/scGPT_human    # the official whole-human checkpoint (Google Drive)
 ```
 
@@ -106,7 +109,7 @@ An analysis stops when a check fails.
   gene ranked high by one model's attention is also ranked high by other models. A gene that only one model ranks high
   should be interpreted with caution.
 * **Evaluating a new foundation model.** Write an adapter, run `scdissect check-adapter`, then run the same analyses
-  and compare the new model with the three built-in models.
+  and compare the new model with the built-in models.
 
 ## Reproducing the paper
 
