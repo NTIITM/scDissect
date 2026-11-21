@@ -23,7 +23,8 @@ added by writing one adapter class (see [Adding a model](docs/adding_a_model.md)
 ## Installation
 
 ```bash
-pip install "scdissect[all]"            # or from a clone: pip install -e ".[all]"
+pip install "scdissect[all] @ git+https://github.com/NTIITM/scDissect.git"
+# or from a clone: git clone https://github.com/NTIITM/scDissect.git && cd scDissect && pip install -e ".[all]"
 scdissect download geneformer           # Hugging Face; set HF_ENDPOINT to use a mirror
 scdissect download scfoundation
 scdissect download tgpt

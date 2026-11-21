@@ -18,6 +18,10 @@ scfoundation = ["einops>=0.6", "local-attention>=1.8"]
 all = ["transformers>=4.40", "safetensors>=0.4", "tqdm", "einops>=0.6", "local-attention>=1.8", "huggingface_hub>=0.20"]
 test = ["pytest>=7"]
 
+[project.urls]
+Homepage = "https://github.com/NTIITM/scDissect"
+Source = "https://github.com/NTIITM/scDissect"
+
 [project.scripts]
 scdissect = "scdissect.cli:main"
 
