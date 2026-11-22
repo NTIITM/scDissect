@@ -96,11 +96,17 @@ def errors(model, data, ref, att, split='test', batch_size=None, verbose=True):
             score.scatter_add_(1, ny, v)
             knn[sl] = (cnt*1e3+score).argmax(1).cpu().numpy()
     ctl.reset()
+    # the two passes use different batch sizes, so floating-point results differ in the last bits and a near-tied cell
+    # can change its predicted class; allow at most 0.2% of the cells (at least 2), and record how many differ
+    mismatch = {}
     for n in base:
-        assert np.array_equal(base[n], att[f'{n}_base']), f'{n} predictions differ from ablate.attention()'
+        mismatch[n] = int((base[n] != att[f'{n}_base']).sum())
+        if mismatch[n] > max(2, int(0.002*N)):
+            raise AssertionError(f'{n} predictions differ from ablate.attention() on {mismatch[n]} of {N} cells')
     out = dict(rows=rows, labels=data.labels[rows], classes=classes, late=np.array(late), votes=votes, agreement=agree,
                similarity=sims, knn=knn, **{f'{n}_base': v for n, v in base.items()})
-    return out, dict(model=model.name, dataset=data.name, split=split, state=model.state, cells=int(N), seconds=time.time()-t0)
+    return out, dict(model=model.name, dataset=data.name, split=split, state=model.state, cells=int(N), baseline_mismatch=mismatch,
+                seconds=time.time()-t0)
 
 
 # ---------------------------------------------------------------------------------------------------- summaries

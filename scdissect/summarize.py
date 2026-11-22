@@ -115,7 +115,7 @@ def confidence_controlled(R, sp, model, min_cells=20):
     equal weight over quintiles of the pooled prediction margin (bins with >= min_cells cells in every state)"""
     states = _states(R, sp, model)
     zs = {st: R.arrays('attention', model, st, sp) for st in states}
-    if any(z is None or 'lin_head' not in z for z in zs.values()):
+    if not zs or any(z is None or 'lin_head' not in z for z in zs.values()):
         return None
     edges = np.quantile(np.concatenate([zs[st]['lin_margin'] for st in states]), [0.2, 0.4, 0.6, 0.8])
     per = {}

@@ -1,0 +1,138 @@
+{
+ "MS_donor/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "MS_donor/uce": [
+  0.92853634324889,
+  0.7933839123373381
+ ],
+ "hBone/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "hBone/uce": [
+  0.9743601926219639,
+  0.9310231397459166
+ ],
+ "hPancreas_study/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "hPancreas_study/uce": [
+  0.8411780583905104,
+  0.5837227543048269
+ ],
+ "tsLung/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsLung/uce": [
+  0.8731799084755343,
+  0.7524482244719667
+ ],
+ "tsLung_r/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsLung_r/uce": [
+  0.8295317294888402,
+  0.6604693595067321
+ ],
+ "tsBoneMarrow/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsBoneMarrow/uce": [
+  0.8917267337680319,
+  0.7486992659268468
+ ],
+ "tsBoneMarrow_r/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsBoneMarrow_r/uce": [
+  0.8817099950430258,
+  0.6782028782028782
+ ],
+ "tsMuscle/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsMuscle/uce": [
+  0.9010167894083063,
+  0.7877405441274055
+ ],
+ "tsMuscle_r/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsMuscle_r/uce": [
+  0.8987435938383442,
+  0.7864812840559109
+ ],
+ "tsBladder/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsBladder/uce": [
+  0.874961124378399,
+  0.7369399623504101
+ ],
+ "tsBladder_r/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "tsBladder_r/uce": [
+  0.8316707538341982,
+  0.6603637190270516
+ ],
+ "scaAB/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "scaAB/uce": [
+  0.9843952042940383,
+  0.9545295055821372
+ ],
+ "scaCEL/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "scaCEL/uce": [
+  0.9645305427494713,
+  0.8723101744479178
+ ],
+ "scaDropseq/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "scaDropseq/uce": [
+  0.9673536302902883,
+  0.8914542352468888
+ ],
+ "scaInDrops/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "scaInDrops/uce": [
+  0.9788055715944952,
+  0.9385560514570753
+ ],
+ "scaSS2/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "scaSS2/uce": [
+  0.9576263235970128,
+  0.8241808219178083
+ ],
+ "cd4Batch/nicheformer": [
+  1.0,
+  1.0
+ ],
+ "cd4Batch/uce": [
+  0.9115579755765694,
+  0.8403492500276403
+ ]
+}

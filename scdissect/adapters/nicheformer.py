@@ -61,7 +61,7 @@ class Nicheformer(ScGPT):
     readout = 'mean of the final gene-token states'
     head_prefixes = ('head.',)
     final_prefixes = ()
-    batch = dict(train_micro=16, eval=64, measure=32, intervene=64, trace=32, reference=32)
+    batch = dict(train_micro=16, eval=64, measure=12, intervene=24, trace=8, reference=12)
 
     @property
     def vocab(self):
