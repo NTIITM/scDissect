@@ -187,6 +187,10 @@ def run_job(cfg, j):
     from .model import load
     dcfg = _dataset_cfg(cfg, j['dataset'])
     k = j['kind']
+    if k in GPU_KINDS and os.environ.get('CUDA_VISIBLE_DEVICES', '') not in ('', '-1'):
+        import torch
+        if not torch.cuda.is_available():          # e.g. a failed GPU breaks CUDA for the whole machine: do not fall back to CPU
+            raise RuntimeError(f'job assigned to GPU {os.environ["CUDA_VISIBLE_DEVICES"]} but CUDA is not available')
     if k == 'prepare':
         import anndata
         ad = anndata.read_h5ad(dcfg['h5ad'])

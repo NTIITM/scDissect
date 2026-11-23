@@ -79,7 +79,7 @@ class UCE(ScGPT):
     readout = 'final CLS token'
     head_prefixes = ('head.',)
     final_prefixes = ()
-    batch = dict(train_micro=8, eval=32, measure=8, intervene=16, trace=4, reference=4)
+    batch = dict(train_micro=8, eval=32, measure=4, intervene=8, trace=4, reference=4)
 
     def __init__(self, weights=None):
         super().__init__(weights)

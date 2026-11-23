@@ -73,7 +73,12 @@ def effective_rank(P, genes):
         A = A/A.sum(-1, keepdim=True).clamp(min=1e-12)
         A = A.permute(1, 0, 2)
         A = (A/A.norm(dim=-1, keepdim=True).clamp(min=1e-12)).double()
-        s = torch.linalg.eigvalsh(A @ A.transpose(-1, -2)).clamp(min=0).sqrt()
+        G = A @ A.transpose(-1, -2)
+        try:
+            ev = torch.linalg.eigvalsh(G)
+        except torch.linalg.LinAlgError:          # batched GPU solver can fail on many repeated eigenvalues; LAPACK does not
+            ev = torch.linalg.eigvalsh(G.cpu()).to(G.device)
+        s = ev.clamp(min=0).sqrt()
         p = s/s.sum(-1, keepdim=True)
         ent = -(p*torch.log(p.clamp(min=1e-300))).sum(-1)
         out.append(float(torch.exp(ent).mean()))
