@@ -15,9 +15,8 @@ to 3.6 of the accompanying paper:
 | 3.5 | Can redirecting attention alone recover misclassified cells? | `sd.redirect` |
 | 3.6 | Do different models agree on predictions, errors and attended genes? | `sd.compare` |
 
-Geneformer, scGPT, scFoundation, tGPT, Nicheformer and UCE are built in. They cover encoder and decoder (causal)
-architectures, post- and pre-normalisation, BERT, PyTorch and GPT-2 implementations of attention, and three kinds of gene
-input: rank-ordered tokens, tokens with expression values, and expression-weighted samples of protein-embedding tokens. Any transformer model can be
+Geneformer, scGPT, scFoundation and Nicheformer are built in. They cover BERT and PyTorch implementations of attention
+and two kinds of gene input: rank-ordered tokens and tokens with expression values. Any transformer model can be
 added by writing one adapter class (see [Adding a model](docs/adding_a_model.md)).
 
 ## Installation
@@ -27,9 +26,7 @@ pip install "scdissect[all] @ git+https://github.com/NTIITM/scDissect.git"
 # or from a clone: git clone https://github.com/NTIITM/scDissect.git && cd scDissect && pip install -e ".[all]"
 scdissect download geneformer           # Hugging Face; set HF_ENDPOINT to use a mirror
 scdissect download scfoundation
-scdissect download tgpt
 scdissect download nicheformer
-scdissect download uce                  # the 4-layer UCE (uce-100m)
 scdissect download scgpt --source /path/to/scGPT_human    # the official whole-human checkpoint (Google Drive)
 ```
 
@@ -73,7 +70,7 @@ with sd.hooks.zero_heads(ft, [(17, 3)]):       # remove head 3 of layer 18
     logits, rep = ft.forward(ids, pad, vals)
 ```
 
-To add a model to a dataset that is already encoded, keep the gene panel and run `ds.add_model('tgpt')`. Use
+To add a model to a dataset that is already encoded, keep the gene panel and run `ds.add_model('nicheformer')`. Use
 `sd.Dataset.mirror(src, dst)` first when the source directory should stay untouched.
 
 ## Quick start: one command
